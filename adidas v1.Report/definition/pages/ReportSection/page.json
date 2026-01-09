@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ReportSection",
+  "displayName": "Página 1",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fundo adiddas 4.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fundo_adiddas_46757750760255106.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "c8256e4173e3b053847d",
+      "target": "c5a30857e478a2012017",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8256e4173e3b053847d",
+      "target": "ccf908564c3100a85573",
+      "type": "NoFilter"
+    },
+    {
+      "source": "32983bd91cd1bb4ec603",
+      "target": "a14afa06e10d050275b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6fb8fa1dc5e60589cc80",
+      "target": "a14afa06e10d050275b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aa26fa39d0cc8d94248d",
+      "target": "a14afa06e10d050275b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c5a30857e478a2012017",
+      "target": "a14afa06e10d050275b0",
+      "type": "NoFilter"
+    }
+  ]
+}

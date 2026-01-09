@@ -1,0 +1,51 @@
+table D_Calendario
+	lineageTag: 79dedce7-dd00-4158-82f1-5a103983ea93
+
+	column Data
+		formatString: Short Date
+		lineageTag: dc89048c-0e6f-4d98-9ea4-7b6ff3f9e25a
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 8cb89900-b8c9-45cb-8dd2-88cfad0e5c15
+			defaultHierarchy: LocalDateTable_bd240154-5408-4fb9-a819-7f7188b309fe.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mes = FORMAT(D_Calendario[Data], "mmmm")
+		lineageTag: 7633d261-56fc-4259-b937-efd58728d3bc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano = FORMAT(D_Calendario[Data], "yyyy")
+		lineageTag: 4a5c66be-18c0-42ec-aee2-463e99794c9c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes/ano = FORMAT(D_Calendario[Data], "mmmm/yyyy")
+		lineageTag: 0d6a550b-d23d-413b-9a8d-c8f3a3078964
+		summarizeBy: none
+		sortByColumn: serial
+
+		annotation SummarizationSetBy = Automatic
+
+	column serial = FORMAT(D_Calendario[Data], "yyyymm")
+		dataType: int64
+		formatString: 0
+		lineageTag: be95f08d-ca45-4a16-bfef-5e5a9c44dab0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Calendario = calculated
+		mode: import
+		source = CALENDAR(MIN('Data Sales Adidas'[Data da Fatura]), MAX('Data Sales Adidas'[Data da Fatura]))
+
+	annotation PBI_Id = 731d6114c0c044a3940b40a4bcfd2fc6
+

@@ -1,0 +1,9 @@
+relationship 8cb89900-b8c9-45cb-8dd2-88cfad0e5c15
+	joinOnDateBehavior: datePartOnly
+	fromColumn: D_Calendario.Data
+	toColumn: LocalDateTable_bd240154-5408-4fb9-a819-7f7188b309fe.Date
+
+relationship 20dbf701-25fa-496a-b733-9772c9e01ce8
+	fromColumn: 'Data Sales Adidas'.'Data da Fatura'
+	toColumn: D_Calendario.Data
+

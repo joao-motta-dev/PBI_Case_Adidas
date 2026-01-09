@@ -1,0 +1,143 @@
+table 'Data Sales Adidas'
+	lineageTag: 2044207a-222a-4fd1-82b6-acdeef2e5b80
+
+	column Varejista
+		dataType: string
+		lineageTag: 07b06355-fd66-4cb0-986e-fbbdba54ea8f
+		summarizeBy: none
+		sourceColumn: Varejista
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Varejista ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4562d623-4ce7-4fb0-b267-b4b1b3044ee6
+		summarizeBy: count
+		sourceColumn: Varejista ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data da Fatura'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 95282b7d-9f5e-4687-9086-15536dcc0266
+		summarizeBy: none
+		sourceColumn: Data da Fatura
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Regiao
+		dataType: string
+		lineageTag: 187e67d2-054d-4a8e-b67e-e381021d1091
+		summarizeBy: none
+		sourceColumn: Regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: a3b8688f-c75b-452a-97aa-19d9ef9ed093
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 25122551-08f6-4b60-a682-20e44e5b2158
+		dataCategory: County
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 51373982-0116-4355-9768-42356a31079f
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preco Unitario'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9214c3b2-02af-4ea4-a751-f3c622cf4bcd
+		summarizeBy: sum
+		sourceColumn: Preco Unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidades Vendidas'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ebdaffc-f8f3-4c4a-a4e4-a6ea84249e4f
+		summarizeBy: sum
+		sourceColumn: Unidades Vendidas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lucro Total'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 81553c6c-b3d1-4d44-bf53-7a45afa2b2e7
+		summarizeBy: sum
+		sourceColumn: Lucro Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lucro Operacional'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f1c7b998-bd84-4791-9c8b-5f1032035350
+		summarizeBy: sum
+		sourceColumn: Lucro Operacional
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Margem Operacional'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4bc4ef10-9406-4f9b-9c6c-c12f6d4d398e
+		summarizeBy: sum
+		sourceColumn: Margem Operacional
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metodo de Vendas'
+		dataType: string
+		lineageTag: 6713dd0e-6578-40f3-a696-28fddfd51a14
+		summarizeBy: none
+		sourceColumn: Metodo de Vendas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Sales Adidas' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\jgsmo\Documents\Power BI\Motta\Portfólio\Amazon\Adidas US Sales Datasets.xlsx"), null, true),
+				    #"Data Sales Adidas_Sheet" = Fonte{[Item="Data Sales Adidas",Kind="Sheet"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Data Sales Adidas_Sheet",{{"Column1", type text}, {"Column2", type any}, {"Column3", type any}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type text}}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Column1", type text}, {"Column2", type any}, {"Column3", type any}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type text}}),
+				    #"Cabeçalhos Promovidos1" = Table.PromoteHeaders(#"Tipo Alterado1", [PromoteAllScalars=true]),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos1",{{"Column1", type text}, {"Adidas Sales Database", type any}, {"Column3", type any}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type text}}),
+				    #"Cabeçalhos Promovidos2" = Table.PromoteHeaders(#"Tipo Alterado2", [PromoteAllScalars=true]),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos2",{{"Column1", type text}, {"Column2", type any}, {"Column3", type any}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type text}}),
+				    #"Cabeçalhos Promovidos3" = Table.PromoteHeaders(#"Tipo Alterado3", [PromoteAllScalars=true]),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos3",{{"Column1", type text}, {"Column2", type any}, {"Column3", type any}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type text}}),
+				    #"Cabeçalhos Promovidos4" = Table.PromoteHeaders(#"Tipo Alterado4", [PromoteAllScalars=true]),
+				    #"Tipo Alterado5" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos4",{{"Retailer", type text}, {"Retailer ID", Int64.Type}, {"Invoice Date", type date}, {"Region", type text}, {"State", type text}, {"City", type text}, {"Product", type text}, {"Price per Unit", type number}, {"Units Sold", Int64.Type}, {"Total Sales", type number}, {"Operating Profit", type number}, {"Operating Margin", type number}, {"Sales Method", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado5",{{"Retailer", "Varejista"}, {"Retailer ID", "Varejista ID"}, {"Invoice Date", "Data da Fatura"}, {"Region", "Regiao"}, {"Operating Profit", "Lucro Operacional"}, {"Price per Unit", "Preco Unitario"}, {"Units Sold", "Unidades Vendidas"}, {"Total Sales", "Lucro Total"}, {"Operating Margin", "Margem Operacional"}, {"Sales Method", "Metodo de Vendas"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

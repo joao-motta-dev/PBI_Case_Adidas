@@ -1,0 +1,33 @@
+table _Medidas
+	lineageTag: 8bf6ccd5-89b6-4b2b-ab46-8d7c021b16c9
+
+	measure %_Lucro_Total_Metodo =
+			
+			
+			var div = CALCULATE(SUM('Data Sales Adidas'[Lucro Total]), ALL('Data Sales Adidas'[Metodo de Vendas]))
+			var tudo = SUM('Data Sales Adidas'[Lucro Total])
+			var resultado = DIVIDE(tudo, div)
+			
+			return
+			
+			resultado
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 83c938a8-27a6-4ca9-8290-5707c67a5f4a
+
+	column Column
+		formatString: 0
+		lineageTag: f73b52ee-645e-4e0e-a320-b1e5edc8ddee
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 65553df979f34537b13c87dfec1d9783
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+
